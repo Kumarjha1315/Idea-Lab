@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vendor Dashboard — AquaRoute</title>
+    <meta name="description"
+        content="Manage your water tanker fleet, pricing, routes and earnings on the AquaRoute Vendor Dashboard." />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="navbar-brand">
+            <div class="brand-icon" style="background:linear-gradient(135deg,#f6a623,#f05a28)">🚛</div>
+            <div class="brand-text">AquaRoute <span>Vendor Dashboard</span></div>
+        </a>
+        <ul class="navbar-nav">
+            <li><a class="nav-link" href="#" onclick="switchSection('availability',this)">Fleet</a></li>
+            <li><a class="nav-link" href="#" onclick="switchSection('pricing',this)">Pricing</a></li>
+            <li><a class="nav-link" href="#" onclick="switchSection('schedule',this)">Schedule</a></li>
+            <li><a class="nav-link" href="#" onclick="switchSection('routes',this)">Routes</a></li>
+            <li><a class="nav-link" href="#" onclick="switchSection('earnings',this)">Earnings</a></li>
+        </ul>
+        <div class="navbar-cta" id="navCta">
+            <button class="btn-nav-role resident" onclick="location.href='login.html'">🏘️ Resident</button>
+            <button class="btn-nav-role admin" onclick="location.href='admin-login.html'">🛡️ Admin</button>
+        </div>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </nav>
+
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <p class="sidebar-title">Vendor Menu</p>
+            <a class="sidebar-link active" id="sl-availability" onclick="switchSection('availability',this)"><span
+                    class="icon">🚛</span> Fleet & Availability</a>
+            <a class="sidebar-link" id="sl-pricing" onclick="switchSection('pricing',this)"><span class="icon">💰</span>
+                Pricing & Rates</a>
+            <a class="sidebar-link" id="sl-schedule" onclick="switchSection('schedule',this)"><span
+                    class="icon">📅</span> Today's Schedule</a>
+            <a class="sidebar-link" id="sl-routes" onclick="switchSection('routes',this)"><span class="icon">🗺️</span>
+                Route Map</a>
+            <a class="sidebar-link" id="sl-earnings" onclick="switchSection('earnings',this)"><span
+                    class="icon">📊</span> Earnings</a>
+            <p class="sidebar-title">Account</p>
+            <a class="sidebar-link" onclick="location.href='index.html'"><span class="icon">🏠</span> Back to Home</a>
+            <a class="sidebar-link" onclick="authLogout();location.href='vendor-login.html'"
+                style="color:var(--accent-red)"><span class="icon">🚪</span> Logout</a>
+        </aside>
+
+        <main class="dashboard-main">
+
+            <!-- FLEET AVAILABILITY -->
+            <div class="dashboard-section" id="sec-availability">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="dashboard-title">Fleet & Availability</h1>
+                        <p class="dashboard-subtitle">Jal Seva Co. · 4 tankers registered</p>
+                    </div>
+                    <div style="display:flex;gap:.5rem">
+                        <span class="badge badge-success">3 Active</span>
+                        <span class="badge badge-danger">1 Inactive</span>
+                    </div>
+                </div>
+                <div class="grid-2">
+
+                    <div class="tanker-card active-tanker" id="t1">
+                        <div class="tanker-header">
+                            <div>
+                                <div class="tanker-id">MB-047</div>
+                                <div class="tanker-type">10,000 L · Diesel</div>
+                            </div>
+                            <label class="toggle-switch"><input type="checkbox" checked
+                                    onchange="toggleTanker('t1',this)"><span class="toggle-slider"></span></label>
+                        </div>
+                        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem">
+                            <span class="badge badge-success">● Active</span>
+                            <span class="badge badge-info">Delivering</span>
+                        </div>
+                        <div class="capacity-slider-wrap">
+                            <div class="capacity-label"><span>Capacity</span><span id="t1cap">72%</span></div>
+                            <input type="range" min="0" max="100" value="72"
+                                oninput="document.getElementById('t1cap').textContent=this.value+'%'" />
+                        </div>
+                        <div
+                            style="display:flex;justify-content:space-between;margin-top:1rem;font-size:.8rem;color:var(--text-muted)">
+                            <span>Driver: Suresh Kumar</span><span style="color:var(--accent-cyan)">+91 98700
+                                12345</span>
+                        </div>
+                    </div>
+
+                    <div class="tanker-card active-tanker" id="t2">
+                        <div class="tanker-header">
+                            <div>
+                                <div class="tanker-id">MB-023</div>
+                                <div class="tanker-type">10,000 L · Diesel</div>
+                            </div>
+                            <label class="toggle-switch"><input type="checkbox" checked
+                                    onchange="toggleTanker('t2',this)"><span class="toggle-slider"></span></label>
+                        </div>
+                        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem">
+                            <span class="badge badge-success">● Active</span>
+                            <span class="badge badge-warning">Scheduled</span>
+                        </div>
+                        <div class="capacity-slider-wrap">
+                            <div class="capacity-label"><span>Capacity</span><span id="t2cap">100%</span></div>
+                            <input type="range" min="0" max="100" value="100"
+                                oninput="document.getElementById('t2cap').textContent=this.value+'%'" />
+                        </div>
+                        <div
+                            style="display:flex;justify-content:space-between;margin-top:1rem;font-size:.8rem;color:var(--text-muted)">
+                            <span>Driver: Anil Patil</span><span style="color:var(--accent-cyan)">+91 99200 34567</span>
+                        </div>
+                    </div>
+
+                    <div class="tanker-card active-tanker" id="t3">
+                        <div class="tanker-header">
+                            <div>
+                                <div class="tanker-id">MB-031</div>
+                                <div class="tanker-type">20,000 L · CNG</div>
+                            </div>
+                            <label class="toggle-switch"><input type="checkbox" checked
+                                    onchange="toggleTanker('t3',this)"><span class="toggle-slider"></span></label>
+                        </div>
+                        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem">
+                            <span class="badge badge-success">● Active</span>
+                            <span class="badge badge-success">Available</span>
+                        </div>
+                        <div class="capacity-slider-wrap">
+                            <div class="capacity-label"><span>Capacity</span><span id="t3cap">55%</span></div>
+                            <input type="range" min="0" max="100" value="55"
+                                oninput="document.getElementById('t3cap').textContent=this.value+'%'" />
+                        </div>
+                        <div
+                            style="display:flex;justify-content:space-between;margin-top:1rem;font-size:.8rem;color:var(--text-muted)">
+                            <span>Driver: Raju Yadav</span><span style="color:var(--accent-cyan)">+91 87654 32100</span>
+                        </div>
+                    </div>
+
+                    <div class="tanker-card" id="t4">
+                        <div class="tanker-header">
+                            <div>
+                                <div class="tanker-id">MB-009</div>
+                                <div class="tanker-type">5,000 L · Diesel</div>
+                            </div>
+                            <label class="toggle-switch"><input type="checkbox" onchange="toggleTanker('t4',this)"><span
+                                    class="toggle-slider"></span></label>
+                        </div>
+                        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem">
+                            <span class="badge badge-danger">● Inactive</span>
+                            <span class="badge badge-warning">Maintenance</span>
+                        </div>
+                        <div class="capacity-slider-wrap">
+                            <div class="capacity-label"><span>Capacity</span><span id="t4cap">0%</span></div>
+                            <input type="range" min="0" max="100" value="0" disabled
+                                oninput="document.getElementById('t4cap').textContent=this.value+'%'" />
+                        </div>
+                        <div
+                            style="display:flex;justify-content:space-between;margin-top:1rem;font-size:.8rem;color:var(--text-muted)">
+                            <span>Under maintenance</span><span style="color:var(--accent-red)">Unavailable</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- PRICING -->
+            <div class="dashboard-section" id="sec-pricing" style="display:none">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="dashboard-title">Pricing & Rates</h1>
+                        <p class="dashboard-subtitle">Set your delivery rates per tanker type</p>
+                    </div><button class="btn btn-primary btn-sm"
+                        onclick="showToast('Rates saved successfully!','success')">💾 Save All Rates</button>
+                </div>
+                <div class="glass-card" style="padding:2rem">
+                    <h3 style="margin-bottom:1.5rem;font-size:1rem">Current Rate Cards</h3>
+                    <div class="rate-card">
+                        <div class="rate-card-info">
+                            <div class="rate-card-name">5,000 Liters (Small)</div>
+                            <div class="rate-card-desc">Suitable for 1–2 household units</div>
+                        </div>
+                        <div class="rate-input"><span>₹</span><input type="number" value="800" min="0" /></div>
+                    </div>
+                    <div class="rate-card">
+                        <div class="rate-card-info">
+                            <div class="rate-card-name">10,000 Liters (Medium)</div>
+                            <div class="rate-card-desc">Most popular — for 3–5 households</div>
+                        </div>
+                        <div class="rate-input"><span>₹</span><input type="number" value="1400" min="0" /></div>
+                    </div>
+                    <div class="rate-card">
+                        <div class="rate-card-info">
+                            <div class="rate-card-name">20,000 Liters (Large)</div>
+                            <div class="rate-card-desc">For societies and large complexes</div>
+                        </div>
+                        <div class="rate-input"><span>₹</span><input type="number" value="2500" min="0" /></div>
+                    </div>
+                    <div class="rate-card">
+                        <div class="rate-card-info">
+                            <div class="rate-card-name">Emergency / After-Hours</div>
+                            <div class="rate-card-desc">Surcharge for bookings after 8 PM</div>
+                        </div>
+                        <div class="rate-input"><span>₹</span><input type="number" value="300" min="0" /></div>
+                    </div>
+                    <div
+                        style="margin-top:1.5rem;padding:1rem;background:rgba(246,166,35,0.08);border:1px solid rgba(246,166,35,0.2);border-radius:var(--radius-md)">
+                        <p style="font-size:0.82rem;color:var(--accent-amber)">⚠️ Rates are subject to MBMC rate cap
+                            guidelines. Admin will review rates exceeding the city maximum before activation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCHEDULE -->
+            <div class="dashboard-section" id="sec-schedule" style="display:none">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="dashboard-title">Today's Schedule</h1>
+                        <p class="dashboard-subtitle">Feb 25, 2026 — 7 deliveries planned</p>
+                    </div><span class="badge badge-success" style="padding:.5rem 1rem">7 Deliveries</span>
+                </div>
+                <div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem">
+                    <div class="glass-card" style="padding:1.5rem">
+                        <div class="schedule-item">
+                            <div class="schedule-time">06:30</div>
+                            <div class="schedule-body">
+                                <div class="schedule-title">Delivery #1 — Mira Road East</div>
+                                <div class="schedule-meta">MB-047 · 10,000 L · Mr. Ramesh Sharma · ✅ Completed</div>
+                            </div><span class="badge badge-success">Done</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">08:00</div>
+                            <div class="schedule-body">
+                                <div class="schedule-title">Delivery #2 — Shanti Nagar</div>
+                                <div class="schedule-meta">MB-023 · 5,000 L · Mrs. Priya Desai · ✅ Completed</div>
+                            </div><span class="badge badge-success">Done</span>
+                        </div>
+                        <div class="schedule-item"
+                            style="border-color:rgba(0,198,255,0.3);background:rgba(0,198,255,0.05)">
+                            <div class="schedule-time">10:00</div>
+                            <div class="schedule-body">
+                                <div class="schedule-title">Delivery #3 — Bhayandar East</div>
+                                <div class="schedule-meta">MB-047 · 10,000 L · Token #042 · En Route</div>
+                            </div><span class="badge badge-info">Live</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">12:30</div>
+                            <div class="schedule-body">
+                                <div class="schedule-title">Delivery #4 — Navghar</div>
+                                <div class="schedule-meta">MB-031 · 20,000 L · Society Complex</div>
+                            </div><span class="badge badge-warning">Upcoming</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">14:00</div>
+                            <div class="schedule-body">
+                                <div class="schedule-title">Delivery #5 — Kashimira</div>
+                                <div class="schedule-meta">MB-023 · 10,000 L · Mr. Vikas Nair</div>
+                            </div><span class="badge badge-warning">Upcoming</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">16:30</div>
+                            <div class="schedule-body">
+                                <div class="schedule-title">Delivery #6 — Mira Road West</div>
+                                <div class="schedule-meta">MB-031 · 20,000 L · Residential Complex</div>
+                            </div><span class="badge badge-warning">Upcoming</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">18:00</div>
+                            <div class="schedule-body">
+                                <div class="schedule-title">Delivery #7 — Bhayandar West</div>
+                                <div class="schedule-meta">MB-047 · 10,000 L · Mrs. Kavita Mehta</div>
+                            </div><span class="badge badge-warning">Upcoming</span>
+                        </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:1rem">
+                        <div class="kpi-card">
+                            <div class="kpi-icon" style="background:rgba(0,230,118,0.15)">✅</div>
+                            <div class="kpi-value">2</div>
+                            <div class="kpi-label">Completed</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon" style="background:rgba(0,198,255,0.15)">🔵</div>
+                            <div class="kpi-value">1</div>
+                            <div class="kpi-label">In Progress</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon" style="background:rgba(246,166,35,0.15)">⏳</div>
+                            <div class="kpi-value">4</div>
+                            <div class="kpi-label">Upcoming</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon" style="background:rgba(0,198,255,0.15)">💧</div>
+                            <div class="kpi-value">75,000 L</div>
+                            <div class="kpi-label">Total Volume Today</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROUTES -->
+            <div class="dashboard-section" id="sec-routes" style="display:none">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="dashboard-title">Route Map</h1>
+                        <p class="dashboard-subtitle">Optimized delivery routes for today's schedule</p>
+                    </div><button class="btn btn-primary btn-sm"
+                        onclick="showToast('Route optimized! Saved 12 km of travel.','success')">⚡ Optimize
+                        Routes</button>
+                </div>
+                <div id="vendorMap" class="map-container" style="height:450px"></div>
+                <div style="display:flex;gap:1rem;margin-top:1rem">
+                    <div class="kpi-card" style="flex:1;padding:1rem">
+                        <div
+                            style="font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.07em">
+                            Total Distance</div>
+                        <div style="font-size:1.4rem;font-weight:800;color:var(--accent-cyan)">48 km</div>
+                    </div>
+                    <div class="kpi-card" style="flex:1;padding:1rem">
+                        <div
+                            style="font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.07em">
+                            Est. Time</div>
+                        <div style="font-size:1.4rem;font-weight:800;color:var(--accent-amber)">5.5 hrs</div>
+                    </div>
+                    <div class="kpi-card" style="flex:1;padding:1rem">
+                        <div
+                            style="font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.07em">
+                            Fuel Est.</div>
+                        <div style="font-size:1.4rem;font-weight:800;color:var(--accent-green)">18 L</div>
+                    </div>
+                    <div class="kpi-card" style="flex:1;padding:1rem">
+                        <div
+                            style="font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.07em">
+                            CO₂ Saved</div>
+                        <div style="font-size:1.4rem;font-weight:800;color:var(--accent-green)">4.2 kg</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EARNINGS -->
+            <div class="dashboard-section" id="sec-earnings" style="display:none">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="dashboard-title">Earnings</h1>
+                        <p class="dashboard-subtitle">Revenue analytics for Jal Seva Co.</p>
+                    </div><button class="btn btn-secondary btn-sm">📥 Export Report</button>
+                </div>
+                <div class="grid-4" style="margin-bottom:1.5rem">
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(0,230,118,0.12)">💰</div>
+                        <div class="kpi-value">₹12.4K</div>
+                        <div class="kpi-label">Today</div>
+                        <div class="kpi-change up">↑ +18% vs yesterday</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(0,198,255,0.12)">📅</div>
+                        <div class="kpi-value">₹68K</div>
+                        <div class="kpi-label">This Week</div>
+                        <div class="kpi-change up">↑ +12% vs last week</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(124,77,255,0.12)">🗓️</div>
+                        <div class="kpi-value">₹2.1L</div>
+                        <div class="kpi-label">This Month</div>
+                        <div class="kpi-change up">↑ +7% vs last month</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(246,166,35,0.12)">🚚</div>
+                        <div class="kpi-value">847</div>
+                        <div class="kpi-label">Total Deliveries</div>
+                        <div class="kpi-change up">↑ All-time</div>
+                    </div>
+                </div>
+                <div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem">
+                    <div class="chart-card">
+                        <div class="chart-card-header"><span class="chart-card-title">Weekly Earnings (₹)</span><select
+                                class="form-control" style="width:auto;padding:.35rem .75rem;font-size:.8rem">
+                                <option>Last 7 Days</option>
+                                <option>Last 30 Days</option>
+                            </select></div>
+                        <canvas id="earningsChart" height="200"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-card-header"><span class="chart-card-title">Revenue by Tanker</span></div>
+                        <canvas id="tankerRevenueChart" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    <div id="toast-container" class="toast-container"></div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        if (!authGuard('vendor')) { /* redirect handled inside */ }
+    </script>
+    <script src="js/main.js"></script>
+    <script src="js/vendor.js"></script>
+    <script>authInjectNavbar('vendor');</script>
+</body>
+
+</html>

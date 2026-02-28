@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resident Panel — AquaRoute</title>
+    <meta name="description"
+        content="Book water tankers, track live delivery on AquaRoute Resident Portal — Mira Bhayandar." />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="navbar-brand">
+            <div class="brand-icon">💧</div>
+            <div class="brand-text">AquaRoute <span>Resident Portal</span></div>
+        </a>
+        <ul class="navbar-nav">
+            <li><a class="nav-link" href="#" onclick="switchSection('book',this)">Book Water</a></li>
+            <li><a class="nav-link" href="#" onclick="switchSection('queue',this)">My Queue</a></li>
+            <li><a class="nav-link" href="#" onclick="switchSection('tracking',this)">Live Track</a></li>
+            <li><a class="nav-link" href="#" onclick="switchSection('bookings',this)">My Bookings</a></li>
+        </ul>
+        <div class="navbar-cta" id="navCta">
+            <button class="btn-nav-role vendor" onclick="location.href='vendor-login.html'">🚛 Vendor</button>
+            <button class="btn-nav-role admin" onclick="location.href='admin-login.html'">🛡️ Admin</button>
+        </div>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </nav>
+
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <p class="sidebar-title">Resident Menu</p>
+            <a class="sidebar-link active" id="sl-book" onclick="switchSection('book',this)"><span
+                    class="icon">🚰</span> Book Water</a>
+            <a class="sidebar-link" id="sl-queue" onclick="switchSection('queue',this)"><span class="icon">🎫</span> My
+                Queue Token</a>
+            <a class="sidebar-link" id="sl-tracking" onclick="switchSection('tracking',this)"><span
+                    class="icon">📍</span> Live Tracking</a>
+            <a class="sidebar-link" id="sl-bookings" onclick="switchSection('bookings',this)"><span
+                    class="icon">📋</span> My Bookings</a>
+            <a class="sidebar-link" id="sl-notifications" onclick="switchSection('notifications',this)"><span
+                    class="icon">🔔</span> Notifications <span class="sidebar-badge" id="notif-badge">3</span></a>
+            <p class="sidebar-title">Account</p>
+            <a class="sidebar-link" onclick="location.href='index.html'"><span class="icon">🏠</span> Back to Home</a>
+            <a class="sidebar-link" onclick="authLogout();location.href='resident-login.html'"
+                style="color:var(--accent-red)"><span class="icon">🚪</span> Logout</a>
+        </aside>
+
+        <main class="dashboard-main">
+
+            <!-- BOOKING -->
+            <div class="dashboard-section" id="sec-book">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="dashboard-title">Book Water Tanker</h1>
+                        <p class="dashboard-subtitle">Fill details below and receive your instant queue token</p>
+                    </div>
+                    <div class="stat-pill">🟢 87 tankers available today</div>
+                </div>
+                <div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;align-items:start">
+                    <div class="glass-card" style="padding:2rem">
+                        <h3 style="margin-bottom:1.5rem;font-size:1.1rem">Delivery Details</h3>
+                        <form id="bookingForm">
+                            <div class="grid-2">
+                                <div class="form-group"><label class="form-label">Full Name</label><input
+                                        class="form-control" type="text" placeholder="Ramesh Sharma" required /></div>
+                                <div class="form-group"><label class="form-label">Mobile Number</label><input
+                                        class="form-control" type="tel" placeholder="+91 98765 43210" required /></div>
+                            </div>
+                            <div class="form-group"><label class="form-label">Delivery Address</label><input
+                                    class="form-control" type="text" placeholder="Flat No, Building, Street, Area"
+                                    required /></div>
+                            <div class="grid-2">
+                                <div class="form-group"><label class="form-label">Area / Zone</label>
+                                    <select class="form-control" required>
+                                        <option value="">Select Area</option>
+                                        <option>Mira Road East</option>
+                                        <option>Mira Road West</option>
+                                        <option>Bhayandar East</option>
+                                        <option>Bhayandar West</option>
+                                        <option>Kashimira</option>
+                                        <option>Shanti Nagar</option>
+                                        <option>Navghar</option>
+                                    </select>
+                                </div>
+                                <div class="form-group"><label class="form-label">Preferred Date</label><input
+                                        class="form-control" type="date" required /></div>
+                            </div>
+                            <div class="grid-2">
+                                <div class="form-group"><label class="form-label">Tanker Size</label>
+                                    <select class="form-control">
+                                        <option>5,000 Liters (Small) — ₹800</option>
+                                        <option>10,000 Liters (Medium) — ₹1,400</option>
+                                        <option>20,000 Liters (Large) — ₹2,500</option>
+                                    </select>
+                                </div>
+                                <div class="form-group"><label class="form-label">Time Slot</label>
+                                    <select class="form-control">
+                                        <option>Morning (6–10 AM)</option>
+                                        <option>Midday (10 AM–2 PM)</option>
+                                        <option>Afternoon (2–6 PM)</option>
+                                        <option>Evening (6–9 PM)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group"><label class="form-label">Special Instructions</label><textarea
+                                    class="form-control" rows="2"
+                                    placeholder="Building entry gate is at the back..."></textarea></div>
+                            <div style="display:flex;gap:1rem;margin-top:0.5rem">
+                                <button type="submit" class="btn btn-primary" style="flex:1">🎫 Confirm &amp; Get
+                                    Token</button>
+                                <button type="button" class="btn btn-secondary"
+                                    onclick="document.getElementById('bookingForm').reset()">Clear</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:1rem">
+                        <div class="glass-card" style="padding:1.5rem">
+                            <h4 style="margin-bottom:1rem;font-size:0.9rem;color:var(--text-secondary)">💡 Booking Tips
+                            </h4>
+                            <ul
+                                style="display:flex;flex-direction:column;gap:0.6rem;font-size:0.82rem;color:var(--text-muted)">
+                                <li>✅ Book at least 24 hours in advance</li>
+                                <li>✅ Ensure someone is home for delivery</li>
+                                <li>✅ SMS token issued instantly</li>
+                                <li>✅ Track your tanker live on delivery day</li>
+                                <li>⚠️ Max 1 booking per household per day</li>
+                            </ul>
+                        </div>
+                        <div class="glass-card" style="padding:1.5rem">
+                            <h4 style="margin-bottom:1rem;font-size:0.9rem">Today's Rates</h4>
+                            <div style="display:flex;flex-direction:column;gap:0.6rem">
+                                <div style="display:flex;justify-content:space-between;font-size:0.85rem"><span
+                                        style="color:var(--text-muted)">5,000 L</span><span
+                                        style="font-weight:700;color:var(--accent-cyan)">₹ 800</span></div>
+                                <div style="display:flex;justify-content:space-between;font-size:0.85rem"><span
+                                        style="color:var(--text-muted)">10,000 L</span><span
+                                        style="font-weight:700;color:var(--accent-cyan)">₹ 1,400</span></div>
+                                <div style="display:flex;justify-content:space-between;font-size:0.85rem"><span
+                                        style="color:var(--text-muted)">20,000 L</span><span
+                                        style="font-weight:700;color:var(--accent-cyan)">₹ 2,500</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUEUE -->
+            <div class="dashboard-section" id="sec-queue" style="display:none">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="dashboard-title">My Queue Token</h1>
+                        <p class="dashboard-subtitle">Your automated queue position for today's booking</p>
+                    </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+                    <div class="token-card">
+                        <div class="token-label">Your Token Number</div>
+                        <div class="token-number" id="tokenNum">042</div>
+                        <div class="queue-position">Position: <strong id="queuePos">3rd</strong> in line</div>
+                        <div class="token-eta" id="tokenEta">⏱ Estimated Arrival: ~38 min</div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:1rem">
+                        <div class="glass-card" style="padding:1.5rem">
+                            <h4 style="margin-bottom:1rem">Queue Status</h4>
+                            <div style="display:flex;flex-direction:column;gap:0.75rem">
+                                <div
+                                    style="display:flex;align-items:center;gap:0.75rem;padding:0.75rem;border-radius:8px;background:rgba(0,230,118,0.08);border:1px solid rgba(0,230,118,0.2)">
+                                    <span>✅</span>
+                                    <div>
+                                        <div style="font-size:0.85rem;font-weight:600">Booking Confirmed</div>
+                                        <div style="font-size:0.75rem;color:var(--text-muted)">Token #042 issued at 9:15
+                                            AM</div>
+                                    </div>
+                                </div>
+                                <div
+                                    style="display:flex;align-items:center;gap:0.75rem;padding:0.75rem;border-radius:8px;background:rgba(0,198,255,0.08);border:1px solid rgba(0,198,255,0.25)">
+                                    <span>🚛</span>
+                                    <div>
+                                        <div style="font-size:0.85rem;font-weight:600">Tanker Assigned</div>
+                                        <div style="font-size:0.75rem;color:var(--text-muted)">MB-047 dispatched from
+                                            depot</div>
+                                    </div>
+                                </div>
+                                <div
+                                    style="display:flex;align-items:center;gap:0.75rem;padding:0.75rem;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border-glass)">
+                                    <span>📍</span>
+                                    <div>
+                                        <div style="font-size:0.85rem;font-weight:600;color:var(--text-muted)">En Route
+                                        </div>
+                                        <div style="font-size:0.75rem;color:var(--text-muted)">Pending...</div>
+                                    </div>
+                                </div>
+                                <div
+                                    style="display:flex;align-items:center;gap:0.75rem;padding:0.75rem;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border-glass)">
+                                    <span>🏁</span>
+                                    <div>
+                                        <div style="font-size:0.85rem;font-weight:600;color:var(--text-muted)">Delivered
+                                        </div>
+                                        <div style="font-size:0.75rem;color:var(--text-muted)">Awaiting...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass-card" style="padding:1.5rem">
+                            <h4 style="margin-bottom:0.75rem;font-size:0.9rem">Tanker Details</h4>
+                            <div style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.85rem">
+                                <div style="display:flex;justify-content:space-between"><span
+                                        style="color:var(--text-muted)">Vehicle</span><span
+                                        style="font-weight:600">MB-047</span></div>
+                                <div style="display:flex;justify-content:space-between"><span
+                                        style="color:var(--text-muted)">Driver</span><span
+                                        style="font-weight:600">Suresh Kumar</span></div>
+                                <div style="display:flex;justify-content:space-between"><span
+                                        style="color:var(--text-muted)">Capacity</span><span
+                                        style="font-weight:600">10,000 L</span></div>
+                                <div style="display:flex;justify-content:space-between"><span
+                                        style="color:var(--text-muted)">Contact</span><span
+                                        style="font-weight:600;color:var(--accent-cyan)">+91 98700 12345</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TRACKING -->
+            <div class="dashboard-section" id="sec-tracking" style="display:none">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="dashboard-title">Live Tanker Tracking</h1>
+                        <p class="dashboard-subtitle">Real-time GPS of tanker MB-047</p>
+                    </div>
+                    <div style="display:flex;gap:0.5rem;align-items:center"><span class="badge badge-success">●
+                            LIVE</span><span class="stat-pill">🚛 MB-047 · 3.2 km away</span></div>
+                </div>
+                <div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem">
+                    <div>
+                        <div id="trackingMap" class="map-container" style="height:400px"></div>
+                        <div style="display:flex;gap:1rem;margin-top:1rem">
+                            <div class="kpi-card" style="flex:1;padding:1rem">
+                                <div
+                                    style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.07em">
+                                    Distance</div>
+                                <div style="font-size:1.4rem;font-weight:800;color:var(--accent-cyan)"
+                                    id="liveDistance">3.2 km</div>
+                            </div>
+                            <div class="kpi-card" style="flex:1;padding:1rem">
+                                <div
+                                    style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.07em">
+                                    ETA</div>
+                                <div style="font-size:1.4rem;font-weight:800;color:var(--accent-amber)" id="liveEta">12
+                                    min</div>
+                            </div>
+                            <div class="kpi-card" style="flex:1;padding:1rem">
+                                <div
+                                    style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.07em">
+                                    Speed</div>
+                                <div style="font-size:1.4rem;font-weight:800;color:var(--accent-green)">28 km/h</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:1rem">
+                        <div class="glass-card" style="padding:1.5rem">
+                            <h4 style="margin-bottom:1rem;font-size:0.9rem">Route Progress</h4>
+                            <div
+                                style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-muted);margin-bottom:.4rem">
+                                <span>Depot</span><span>Your Location</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="routeProgress" style="width:68%"></div>
+                            </div>
+                            <div style="font-size:0.75rem;color:var(--accent-cyan);margin-top:.4rem">68% of route
+                                complete</div>
+                            <div style="display:flex;flex-direction:column;gap:.5rem;font-size:.82rem;margin-top:1rem">
+                                <div style="color:var(--text-muted)">🟢 Started at <strong style="color:white">Bhayandar
+                                        Depot</strong></div>
+                                <div style="color:var(--text-muted)">📍 Near <strong style="color:white">Navghar
+                                        Road</strong></div>
+                                <div style="color:var(--text-muted)">🏁 Heading to <strong style="color:white">Your
+                                        Address</strong></div>
+                            </div>
+                        </div>
+                        <div class="glass-card" style="padding:1.5rem">
+                            <h4 style="margin-bottom:1rem;font-size:0.9rem">SMS Alerts</h4>
+                            <div style="display:flex;flex-direction:column;gap:.6rem;font-size:.82rem">
+                                <div style="display:flex;gap:.75rem"><span style="color:var(--accent-green)">✅</span>
+                                    <div>
+                                        <div style="font-weight:600">Confirmed</div>
+                                        <div style="color:var(--text-muted)">9:15 AM</div>
+                                    </div>
+                                </div>
+                                <div style="display:flex;gap:.75rem"><span style="color:var(--accent-green)">✅</span>
+                                    <div>
+                                        <div style="font-weight:600">30-min Alert</div>
+                                        <div style="color:var(--text-muted)">10:30 AM</div>
+                                    </div>
+                                </div>
+                                <div style="display:flex;gap:.75rem"><span style="color:var(--accent-amber)">⏳</span>
+                                    <div>
+                                        <div style="font-weight:600">15-min Alert</div>
+                                        <div style="color:var(--text-muted)">Pending</div>
+                                    </div>
+                                </div>
+                                <div style="display:flex;gap:.75rem"><span style="color:var(--text-muted)">⏳</span>
+                                    <div>
+                                        <div style="font-weight:600;color:var(--text-muted)">5-min Alert</div>
+                                        <div style="color:var(--text-muted)">Pending</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MY BOOKINGS -->
+            <div class="dashboard-section" id="sec-bookings" style="display:none">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="dashboard-title">My Bookings</h1>
+                        <p class="dashboard-subtitle">Complete history of your water tanker requests</p>
+                    </div><button class="btn btn-primary btn-sm" onclick="switchSection('book')">+ New Booking</button>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Token</th>
+                                <th>Date</th>
+                                <th>Area</th>
+                                <th>Tanker</th>
+                                <th>Size</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code style="color:var(--accent-cyan)">#042</code></td>
+                                <td>Feb 25, 2026</td>
+                                <td>Mira Road East</td>
+                                <td>MB-047</td>
+                                <td>10,000 L</td>
+                                <td style="color:var(--accent-green);font-weight:600">₹1,400</td>
+                                <td><span class="badge badge-info">En Route</span></td>
+                                <td><button class="btn btn-sm btn-secondary"
+                                        onclick="switchSection('tracking')">Track</button></td>
+                            </tr>
+                            <tr>
+                                <td><code style="color:var(--accent-cyan)">#031</code></td>
+                                <td>Feb 20, 2026</td>
+                                <td>Mira Road East</td>
+                                <td>MB-023</td>
+                                <td>10,000 L</td>
+                                <td style="color:var(--accent-green);font-weight:600">₹1,400</td>
+                                <td><span class="badge badge-success">Delivered</span></td>
+                                <td><button class="btn btn-sm btn-secondary">Invoice</button></td>
+                            </tr>
+                            <tr>
+                                <td><code style="color:var(--accent-cyan)">#019</code></td>
+                                <td>Feb 12, 2026</td>
+                                <td>Mira Road East</td>
+                                <td>MB-015</td>
+                                <td>5,000 L</td>
+                                <td style="color:var(--accent-green);font-weight:600">₹800</td>
+                                <td><span class="badge badge-success">Delivered</span></td>
+                                <td><button class="btn btn-sm btn-secondary">Invoice</button></td>
+                            </tr>
+                            <tr>
+                                <td><code style="color:var(--accent-cyan)">#008</code></td>
+                                <td>Feb 3, 2026</td>
+                                <td>Mira Road East</td>
+                                <td>MB-009</td>
+                                <td>20,000 L</td>
+                                <td style="color:var(--accent-green);font-weight:600">₹2,500</td>
+                                <td><span class="badge badge-success">Delivered</span></td>
+                                <td><button class="btn btn-sm btn-secondary">Invoice</button></td>
+                            </tr>
+                            <tr>
+                                <td><code style="color:var(--accent-cyan)">#003</code></td>
+                                <td>Jan 28, 2026</td>
+                                <td>Mira Road East</td>
+                                <td>—</td>
+                                <td>10,000 L</td>
+                                <td style="color:var(--text-muted)">₹1,400</td>
+                                <td><span class="badge badge-danger">Cancelled</span></td>
+                                <td><button class="btn btn-sm btn-secondary">Rebook</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- NOTIFICATIONS -->
+            <div class="dashboard-section" id="sec-notifications" style="display:none">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="dashboard-title">Notifications</h1>
+                        <p class="dashboard-subtitle">SMS and app alerts for your bookings</p>
+                    </div><button class="btn btn-sm btn-secondary" onclick="clearNotifs()">Mark All Read</button>
+                </div>
+                <div id="notifList">
+                    <div class="notif-item">
+                        <div class="notif-icon" style="background:rgba(0,198,255,0.1)">📍</div>
+                        <div class="notif-body">
+                            <div class="notif-title">Tanker MB-047 is 3.2 km away</div>
+                            <div class="notif-text">Your tanker is en route. Estimated arrival ~12 minutes. Please
+                                ensure access to delivery point.</div>
+                            <div class="notif-time">Today, 10:48 AM · SMS + App</div>
+                        </div>
+                    </div>
+                    <div class="notif-item">
+                        <div class="notif-icon" style="background:rgba(0,230,118,0.1)">🎫</div>
+                        <div class="notif-body">
+                            <div class="notif-title">Booking Confirmed — Token #042</div>
+                            <div class="notif-text">Your booking for Feb 25 (Morning slot) confirmed. Token #042.
+                                Tanker: MB-047, Vendor: Jal Seva Co.</div>
+                            <div class="notif-time">Today, 9:15 AM · SMS + App</div>
+                        </div>
+                    </div>
+                    <div class="notif-item">
+                        <div class="notif-icon" style="background:rgba(246,166,35,0.1)">⚠️</div>
+                        <div class="notif-body">
+                            <div class="notif-title">High Demand — Mira Road East</div>
+                            <div class="notif-text">Demand is high in your area today. Book early to secure your slot.
+                            </div>
+                            <div class="notif-time">Today, 7:00 AM · App</div>
+                        </div>
+                    </div>
+                    <div class="notif-item" style="opacity:0.5">
+                        <div class="notif-icon" style="background:rgba(0,230,118,0.1)">✅</div>
+                        <div class="notif-body">
+                            <div class="notif-title">Delivered — Token #031</div>
+                            <div class="notif-text">10,000 L delivered. Rate your experience and download your invoice.
+                            </div>
+                            <div class="notif-time">Feb 20, 11:22 AM · SMS</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    <div id="toast-container" class="toast-container"></div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Auth guard — redirect if not logged in as resident
+        if (!authGuard('resident')) { /* redirect happens inside authGuard */ }
+    </script>
+    <script src="js/main.js"></script>
+    <script src="js/resident.js"></script>
+    <script>authInjectNavbar('resident');</script>
+</body>
+
+</html>

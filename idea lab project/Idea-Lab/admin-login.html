@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login — AquaRoute</title>
+    <meta name="description" content="Secure admin login for the AquaRoute Water Tanker Management System." />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .auth-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .auth-bg-gradient {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 30% 40%, rgba(124, 77, 255, 0.1) 0%, transparent 60%), radial-gradient(ellipse 60% 80% at 80% 70%, rgba(83, 109, 254, 0.08) 0%, transparent 60%);
+        }
+
+        .auth-ripple {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(124, 77, 255, 0.12);
+            animation: ripple 8s ease-out infinite;
+        }
+
+        .ar1 {
+            width: 500px;
+            height: 500px;
+            top: 50%;
+            left: 15%;
+            transform: translate(-50%, -50%);
+            animation-delay: 0s;
+        }
+
+        .ar2 {
+            width: 800px;
+            height: 800px;
+            top: 50%;
+            left: 15%;
+            transform: translate(-50%, -50%);
+            animation-delay: 4s;
+        }
+
+        @keyframes ripple {
+            0% {
+                opacity: .6;
+                transform: translate(-50%, -50%) scale(.6);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .auth-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 440px;
+            padding: 1.5rem;
+        }
+
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-logo-mark {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1rem;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #7c4dff, #536dfe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            box-shadow: 0 0 30px rgba(124, 77, 255, 0.35);
+        }
+
+        .auth-logo h1 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .auth-logo p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            background: rgba(124, 77, 255, 0.12);
+            border: 1px solid rgba(124, 77, 255, 0.25);
+            border-radius: var(--radius-full);
+            padding: .3rem .9rem;
+            font-size: .78rem;
+            font-weight: 700;
+            color: #7c4dff;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-card {
+            background: rgba(10, 22, 40, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(124, 77, 255, 0.2);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+        }
+
+        .auth-card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .auth-card .subtitle {
+            font-size: .82rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-error {
+            display: none;
+            padding: .75rem 1rem;
+            background: rgba(255, 68, 68, .08);
+            border: 1px solid rgba(255, 68, 68, .25);
+            border-radius: var(--radius-md);
+            color: var(--accent-red);
+            font-size: .83rem;
+            margin-bottom: 1rem;
+        }
+
+        .auth-error.show {
+            display: block;
+        }
+
+        .cred-hint {
+            background: rgba(124, 77, 255, 0.07);
+            border: 1px solid rgba(124, 77, 255, 0.18);
+            border-radius: var(--radius-md);
+            padding: .75rem 1rem;
+            font-size: .8rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+            line-height: 1.7;
+        }
+
+        .cred-hint strong {
+            color: #9d8aff;
+        }
+
+        .input-icon-wrap {
+            position: relative;
+        }
+
+        .input-icon-wrap .form-control {
+            padding-left: 2.5rem;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: .85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        .btn-admin {
+            background: linear-gradient(135deg, #7c4dff, #536dfe) !important;
+        }
+
+        .btn-admin:hover {
+            opacity: .9;
+            box-shadow: 0 0 20px rgba(124, 77, 255, .4);
+        }
+
+        .back-home {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            font-size: .82rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+        .back-home:hover {
+            color: #9d8aff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-bg">
+        <div class="auth-bg-gradient"></div>
+        <div class="auth-ripple ar1"></div>
+        <div class="auth-ripple ar2"></div>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-logo">
+            <div class="auth-logo-mark">🛡️</div>
+            <h1>AquaRoute</h1>
+            <p>Admin Control Panel · Mira Bhayandar</p>
+        </div>
+
+        <div style="text-align:center">
+            <div class="admin-badge">🛡️ Restricted Access</div>
+        </div>
+
+        <div class="auth-card">
+            <h2>Admin Sign In</h2>
+            <p class="subtitle">This panel is exclusively for municipality administrators.</p>
+
+            <div class="auth-error" id="authError">⚠️ <span id="authErrorMsg">Invalid admin credentials.</span></div>
+
+            <div class="form-group">
+                <label class="form-label">Admin Email</label>
+                <div class="input-icon-wrap">
+                    <span class="input-icon">📧</span>
+                    <input class="form-control" type="email" id="adminEmail" placeholder="admin@aquaroute.in"
+                        autocomplete="email" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Admin Password</label>
+                <div class="input-icon-wrap">
+                    <span class="input-icon">🔒</span>
+                    <input class="form-control" type="password" id="adminPassword" placeholder="Enter admin password"
+                        autocomplete="current-password" onkeydown="if(event.key==='Enter') handleAdminLogin()" />
+                </div>
+            </div>
+            <button class="btn btn-primary btn-admin" style="width:100%;margin-top:.5rem;font-size:1rem;padding:.9rem"
+                onclick="handleAdminLogin()">
+                🛡️ Access Admin Panel →
+            </button>
+
+            <div class="cred-hint">
+                <strong>Demo Credentials</strong><br />
+                Email: <strong>admin@aquaroute.in</strong><br />
+                Password: <strong>admin123</strong>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-home">← Back to Home</a>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+    <script src="js/auth.js"></script>
+    <script>
+        // Hardcoded admin credentials (in a real app — backend verified)
+        const ADMIN_EMAIL = 'admin@aquaroute.in';
+        const ADMIN_PASSWORD = 'admin123';
+
+        // If already logged in as admin redirect immediately
+        (function () {
+            const s = authGet();
+            if (s && s.role === 'admin') { window.location.replace('admin.html'); }
+        })();
+
+        function handleAdminLogin() {
+            const email = document.getElementById('adminEmail').value.trim();
+            const password = document.getElementById('adminPassword').value;
+            const errEl = document.getElementById('authError');
+
+            if (!email || !password) {
+                showErr('Please enter both email and password.');
+                return;
+            }
+            if (email !== ADMIN_EMAIL || password !== ADMIN_PASSWORD) {
+                showErr('Invalid admin credentials. Access denied.');
+                // shake the card
+                document.querySelector('.auth-card').style.animation = 'none';
+                setTimeout(() => document.querySelector('.auth-card').style.animation = '', 300);
+                return;
+            }
+            hideErr();
+            authSave('admin', 'Administrator', email);
+            showToastMsg('Admin access granted! 🛡️', 'success');
+            setTimeout(() => { window.location.href = 'admin.html'; }, 700);
+        }
+
+        function showErr(msg) {
+            document.getElementById('authErrorMsg').textContent = msg;
+            document.getElementById('authError').classList.add('show');
+        }
+        function hideErr() {
+            document.getElementById('authError').classList.remove('show');
+        }
+        function showToastMsg(msg, type) {
+            const c = document.getElementById('toast-container');
+            if (!c) return;
+            const t = document.createElement('div');
+            t.className = 'toast toast-' + (type || 'info');
+            t.textContent = msg;
+            c.appendChild(t);
+            setTimeout(() => { t.classList.add('show'); }, 10);
+            setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); }, 3000);
+        }
+    </script>
+</body>
+
+</html>

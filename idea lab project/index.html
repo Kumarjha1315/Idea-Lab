@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaRoute — Digital Water Tanker Management | Mira Bhayandar</title>
+  <meta name="description" content="AquaRoute is Mira Bhayandar's smart digital platform for fair, efficient, and transparent water tanker allocation. Book tankers, track delivery, and end water hoarding." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-brand">
+      <div class="brand-icon">💧</div>
+      <div class="brand-text">AquaRoute <span>Mira Bhayandar</span></div>
+    </div>
+    <ul class="navbar-nav">
+      <li><a class="nav-link" data-page="index.html" href="#home">Home</a></li>
+      <li><a class="nav-link" href="#problem">Problem</a></li>
+      <li><a class="nav-link" href="#features">Features</a></li>
+      <li><a class="nav-link" href="#how-it-works">How It Works</a></li>
+      <li><a class="nav-link" href="#tech">Tech</a></li>
+    </ul>
+    <div class="navbar-cta">
+      <button class="btn-nav-role resident">🏘️ Resident</button>
+      <button class="btn-nav-role vendor">🚛 Vendor</button>
+      <button class="btn-nav-role admin">🛡️ Admin</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero-section">
+    <div class="hero-bg">
+      <div class="ripple r1"></div>
+      <div class="ripple r2"></div>
+      <div class="ripple r3"></div>
+      <div class="hero-grid-overlay"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <span class="badge badge-info">🌊 Live in Mira Bhayandar</span>
+      </div>
+      <h1 class="hero-title">
+        Smart Water Delivery<br/>
+        <span class="gradient-text">When You Need It Most</span>
+      </h1>
+      <p class="hero-subtitle">
+        AquaRoute brings transparency, fairness, and real-time tracking to Mira Bhayandar's water tanker system. Book your slot, track your tanker, and get notified—all from one platform.
+      </p>
+      <div class="hero-cta">
+        <a href="resident.html" class="btn btn-primary">🚰 Book Water Now</a>
+        <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-value" data-count="12400" data-suffix="+">0</span>
+          <span class="hero-stat-label">Bookings Served</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-value" data-count="87" data-suffix="">0</span>
+          <span class="hero-stat-label">Active Tankers</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-value" data-count="32" data-suffix="">0</span>
+          <span class="hero-stat-label">Areas Covered</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-value" data-count="99" data-suffix="%">0</span>
+          <span class="hero-stat-label">Uptime</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="tanker-mockup">
+        <div class="tanker-screen">
+          <div class="mock-header">
+            <div class="mock-dot green"></div>
+            <span>Tanker #MB-047</span>
+            <span class="mock-badge">LIVE</span>
+          </div>
+          <div class="mock-eta">
+            <span class="mock-eta-label">Estimated Arrival</span>
+            <span class="mock-eta-time">12 min</span>
+          </div>
+          <div class="mock-progress">
+            <div class="mock-progress-track">
+              <div class="mock-progress-fill" id="mockprogress"></div>
+            </div>
+            <span class="mock-progress-label">3.2 km away</span>
+          </div>
+          <div class="mock-route-dots">
+            <div class="mock-dot-point source"></div>
+            <div class="mock-dot-line"></div>
+            <div class="mock-dot-tanker">🚛</div>
+            <div class="mock-dot-line"></div>
+            <div class="mock-dot-point dest"></div>
+          </div>
+          <div class="mock-token">
+            <span>Your Token</span>
+            <strong>#042</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM STATEMENT -->
+  <section id="problem">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">The Problem</div>
+        <h2 class="section-title">Why Mira Bhayandar Needs <span>AquaRoute</span></h2>
+        <p class="section-subtitle">The current tanker system is fragmented, phone-based, and deeply unfair. Here's what residents face every day.</p>
+      </div>
+      <div class="grid-3">
+        <div class="problem-card glass-card observe-me">
+          <div class="problem-icon">📵</div>
+          <h3>No Visibility</h3>
+          <p>Residents have no way to know when a tanker will arrive or if one is even available in their area.</p>
+        </div>
+        <div class="problem-card glass-card observe-me">
+          <div class="problem-icon">⚖️</div>
+          <h3>Unfair Distribution</h3>
+          <p>Water is hoarded by those with contacts, leaving the most vulnerable households without supply.</p>
+        </div>
+        <div class="problem-card glass-card observe-me">
+          <div class="problem-icon">📞</div>
+          <h3>Phone-Tag Chaos</h3>
+          <p>Repeated calls to vendors with no confirmation, no tracking, and no accountability for missed deliveries.</p>
+        </div>
+        <div class="problem-card glass-card observe-me">
+          <div class="problem-icon">🕐</div>
+          <h3>Unstructured Scheduling</h3>
+          <p>Vendors operate with no optimized routes or schedules, wasting fuel and time while demand goes unmet.</p>
+        </div>
+        <div class="problem-card glass-card observe-me">
+          <div class="problem-icon">📋</div>
+          <h3>No Records</h3>
+          <p>There's no digital trail of deliveries, making misuse impossible to detect and equitable audits impossible.</p>
+        </div>
+        <div class="problem-card glass-card observe-me">
+          <div class="problem-icon">🌡️</div>
+          <h3>Crisis Peaks in Summer</h3>
+          <p>During summer and maintenance shutdowns, the system collapses entirely with no contingency mechanism.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Features</div>
+        <h2 class="section-title">Three Panels. <span>One Platform.</span></h2>
+        <p class="section-subtitle">Every stakeholder—residents, vendors, and administrators—gets a personalized, powerful interface.</p>
+      </div>
+      <div class="features-grid">
+
+        <div class="feature-panel resident-panel observe-me">
+          <div class="panel-accent resident-accent"></div>
+          <div class="panel-icon">🏘️</div>
+          <div class="panel-role-tag">Resident Panel</div>
+          <h3>Book. Track. Relax.</h3>
+          <p>A clean, intuitive interface for every household to request water, check their queue position, and receive real-time updates.</p>
+          <ul class="feature-list">
+            <li>📱 One-tap booking with address autofill</li>
+            <li>🎫 Automated token & queue management</li>
+            <li>📍 Live GPS tanker tracking</li>
+            <li>🔔 SMS + push arrival notifications</li>
+            <li>📜 Booking history & invoice download</li>
+          </ul>
+          <a href="resident.html" class="btn btn-primary btn-sm" style="margin-top:1.5rem">Open Resident Panel →</a>
+        </div>
+
+        <div class="feature-panel vendor-panel observe-me">
+          <div class="panel-accent vendor-accent"></div>
+          <div class="panel-icon">🚛</div>
+          <div class="panel-role-tag">Vendor Dashboard</div>
+          <h3>Optimize. Earn. Deliver.</h3>
+          <p>Vendors manage their fleet, set pricing, view optimized delivery routes, and track daily earnings from a single dashboard.</p>
+          <ul class="feature-list">
+            <li>🔄 Real-time availability toggling</li>
+            <li>💰 Custom pricing & rate cards</li>
+            <li>🗺️ Route optimization maps</li>
+            <li>📅 Structured day schedule planner</li>
+            <li>📊 Weekly earnings analytics</li>
+          </ul>
+          <a href="vendor.html" class="btn btn-amber btn-sm" style="margin-top:1.5rem">Open Vendor Dashboard →</a>
+        </div>
+
+        <div class="feature-panel admin-panel observe-me">
+          <div class="panel-accent admin-accent"></div>
+          <div class="panel-icon">🛡️</div>
+          <div class="panel-role-tag">Admin Panel</div>
+          <h3>Monitor. Govern. Act.</h3>
+          <p>City administrators get a bird's-eye view of all tanker operations, with tools to enforce fairness and flag misuse.</p>
+          <ul class="feature-list">
+            <li>📊 Allocation fairness analytics</li>
+            <li>🚨 Duplicate & misuse alert system</li>
+            <li>🔍 Full booking audit trail</li>
+            <li>🗃️ Vendor registry management</li>
+            <li>📈 30-day usage trend charts</li>
+          </ul>
+          <a href="admin.html" class="btn btn-secondary btn-sm" style="margin-top:1.5rem;border-color:var(--accent-purple);color:var(--accent-purple)">Open Admin Panel →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Process</div>
+        <h2 class="section-title">How <span>AquaRoute</span> Works</h2>
+        <p class="section-subtitle">From booking to delivery in four transparent, automated steps.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card observe-me">
+          <div class="step-number">1</div>
+          <div class="step-connector"></div>
+          <h4 class="step-title">Resident Books</h4>
+          <p class="step-text">Fill the booking form with your address, date, and quantity. Receive an instant token number confirming your place in queue.</p>
+        </div>
+        <div class="step-card observe-me">
+          <div class="step-number">2</div>
+          <div class="step-connector"></div>
+          <h4 class="step-title">System Assigns</h4>
+          <p class="step-text">The platform automatically assigns the nearest available vendor based on location, capacity, and schedule — no manual calls.</p>
+        </div>
+        <div class="step-card observe-me">
+          <div class="step-number">3</div>
+          <div class="step-connector"></div>
+          <h4 class="step-title">Track Live</h4>
+          <p class="step-text">Watch your tanker move on the map in real-time. SMS alerts notify you 30, 15, and 5 minutes before arrival.</p>
+        </div>
+        <div class="step-card observe-me">
+          <div class="step-number">4</div>
+          <h4 class="step-title">Delivery Confirmed</h4>
+          <p class="step-text">Delivery is logged in the system. Rate your experience and download your invoice. Everything is on record.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBJECTIVES -->
+  <section id="objectives" class="objectives-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Core Objectives</div>
+        <h2 class="section-title">Built for <span>Sustainability</span></h2>
+        <p class="section-subtitle">AquaRoute supports the city's long-term water management strategy through data and fairness.</p>
+      </div>
+      <div class="grid-2">
+        <div class="objective-item glass-card observe-me">
+          <div class="obj-number">01</div>
+          <div class="obj-content">
+            <h4>Digital Automation</h4>
+            <p>Fully automate tanker allocation and scheduling, eliminating manual coordination bottlenecks.</p>
+          </div>
+        </div>
+        <div class="objective-item glass-card observe-me">
+          <div class="obj-number">02</div>
+          <div class="obj-content">
+            <h4>Real-Time Tracking</h4>
+            <p>GPS-powered live tracking reduces uncertainty and waiting time for every resident.</p>
+          </div>
+        </div>
+        <div class="objective-item glass-card observe-me">
+          <div class="obj-number">03</div>
+          <div class="obj-content">
+            <h4>Fair Distribution</h4>
+            <p>Token-based queuing ensures equitable access, especially during summer and pipeline maintenance periods.</p>
+          </div>
+        </div>
+        <div class="objective-item glass-card observe-me">
+          <div class="obj-number">04</div>
+          <div class="obj-content">
+            <h4>Anti-Hoarding</h4>
+            <p>Transparent scheduling and digital records make hoarding and duplication detectable and preventable.</p>
+          </div>
+        </div>
+        <div class="objective-item glass-card observe-me">
+          <div class="obj-number">05</div>
+          <div class="obj-content">
+            <h4>Data-Driven Governance</h4>
+            <p>Analytics and reports help administrators make informed, evidence-based water management decisions.</p>
+          </div>
+        </div>
+        <div class="objective-item glass-card observe-me">
+          <div class="obj-number">06</div>
+          <div class="obj-content">
+            <h4>Sustainable Supply Chains</h4>
+            <p>Optimized routes reduce fuel consumption and carbon footprint, supporting sustainable urban logistics.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section id="tech">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Technology</div>
+        <h2 class="section-title">Built on <span>Modern Infrastructure</span></h2>
+        <p class="section-subtitle">Enterprise-grade tech stack designed for scale, reliability, and speed.</p>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-category observe-me">
+          <div class="tech-cat-icon">🖥️</div>
+          <h4>Frontend</h4>
+          <div class="tech-tags">
+            <span class="tech-tag">React.js</span>
+            <span class="tech-tag">Angular</span>
+            <span class="tech-tag">Flutter</span>
+            <span class="tech-tag">React Native</span>
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">CSS3</span>
+          </div>
+        </div>
+        <div class="tech-category observe-me">
+          <div class="tech-cat-icon">⚙️</div>
+          <h4>Backend</h4>
+          <div class="tech-tags">
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">Django</span>
+            <span class="tech-tag">Spring Boot</span>
+            <span class="tech-tag">REST APIs</span>
+            <span class="tech-tag">WebSockets</span>
+          </div>
+        </div>
+        <div class="tech-category observe-me">
+          <div class="tech-cat-icon">🗄️</div>
+          <h4>Database</h4>
+          <div class="tech-tags">
+            <span class="tech-tag">PostgreSQL</span>
+            <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">MongoDB</span>
+            <span class="tech-tag">Redis</span>
+          </div>
+        </div>
+        <div class="tech-category observe-me">
+          <div class="tech-cat-icon">☁️</div>
+          <h4>Cloud & Integrations</h4>
+          <div class="tech-tags">
+            <span class="tech-tag">Google Maps API</span>
+            <span class="tech-tag">Firebase</span>
+            <span class="tech-tag">AWS</span>
+            <span class="tech-tag">Google Cloud</span>
+            <span class="tech-tag">Twilio SMS</span>
+            <span class="tech-tag">Push Notifications</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-ripple r1"></div>
+        <div class="cta-ripple r2"></div>
+        <div class="cta-content">
+          <h2>Water Scarcity Ends Here.</h2>
+          <p>Join thousands of Mira Bhayandar residents already using AquaRoute for reliable, fair water delivery.</p>
+          <div class="cta-buttons">
+            <a href="resident.html" class="btn btn-primary">🏘️ Book as Resident</a>
+            <a href="vendor.html" class="btn btn-amber">🚛 Register as Vendor</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="navbar-brand">
+            <div class="brand-icon">💧</div>
+            <div class="brand-text">AquaRoute <span>Mira Bhayandar</span></div>
+          </div>
+          <p class="brand-desc">A smart, digital platform for fair and efficient water tanker management in Mira Bhayandar, Maharashtra.</p>
+          <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <span class="stat-pill">🌊 Sustainable Logistics</span>
+            <span class="stat-pill">🏙️ Smart City Initiative</span>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">Platform</p>
+          <ul class="footer-links">
+            <li><a href="resident.html">Resident Portal</a></li>
+            <li><a href="vendor.html">Vendor Dashboard</a></li>
+            <li><a href="admin.html">Admin Panel</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Company</p>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Legal</p>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 AquaRoute, Mira Bhayandar. All rights reserved.</span>
+        <span>Sustainable Digital Supply Chains & Smart Logistics 🌿</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
